@@ -1,0 +1,13 @@
+body {
+  background: #f5f7fb;
+}
+
+.auth-card,
+.task-card {
+  border: 0;
+  box-shadow: 0 12px 30px rgba(18, 38, 63, 0.08);
+}
+
+.status-pill {
+  font-size: 0.78rem;
+}

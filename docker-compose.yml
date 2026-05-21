@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: encodechallenge-postgres
+    environment:
+      POSTGRES_DB: encodechallenge
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - encodechallenge-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d encodechallenge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    container_name: encodechallenge-api
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=encodechallenge;Username=postgres;Password=postgres
+      Jwt__Issuer: EncodeChallenge
+      Jwt__Audience: EncodeChallengeClient
+      Jwt__Secret: ChangeThisDevelopmentSecret_AtLeast_32_Chars_Long_2026
+      Jwt__ExpirationMinutes: 120
+    ports:
+      - "5000:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    container_name: encodechallenge-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  encodechallenge-postgres-data:

@@ -1,0 +1,65 @@
+<main class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+      <div class="card auth-card">
+        <div class="card-body p-4">
+          <h1 class="h3 mb-1">EncodeChallenge</h1>
+          <p class="text-muted mb-4">Gestión simple de tareas por equipo.</p>
+
+          <div class="btn-group w-100 mb-4" role="group">
+            <button type="button" class="btn" [class.btn-primary]="mode === 'login'" [class.btn-outline-primary]="mode !== 'login'" (click)="setMode('login')">Login</button>
+            <button type="button" class="btn" [class.btn-primary]="mode === 'register'" [class.btn-outline-primary]="mode !== 'register'" (click)="setMode('register')">Registro</button>
+          </div>
+
+          <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+          <form *ngIf="mode === 'login'" [formGroup]="loginForm" (ngSubmit)="login()">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input class="form-control" type="email" formControlName="email" placeholder="demo@encodechallenge.local">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input class="form-control" type="password" formControlName="password" placeholder="Demo123!">
+            </div>
+
+            <button class="btn btn-primary w-100" type="submit" [disabled]="loading">
+              {{ loading ? 'Entrando...' : 'Entrar' }}
+            </button>
+          </form>
+
+          <form *ngIf="mode === 'register'" [formGroup]="registerForm" (ngSubmit)="register()">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input class="form-control" formControlName="name" placeholder="Tu nombre">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input class="form-control" type="email" formControlName="email" placeholder="tu@email.com">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Contraseña</label>
+              <input class="form-control" type="password" formControlName="password" placeholder="Mínimo 6 caracteres">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Equipo</label>
+              <input class="form-control" formControlName="teamName" placeholder="Nombre del equipo">
+            </div>
+
+            <button class="btn btn-primary w-100" type="submit" [disabled]="loading">
+              {{ loading ? 'Creando...' : 'Crear cuenta' }}
+            </button>
+          </form>
+
+          <div class="alert alert-light border mt-4 mb-0 small">
+            Usuario demo: <strong>demo@encodechallenge.local</strong> / <strong>Demo123!</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
